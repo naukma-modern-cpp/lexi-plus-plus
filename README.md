@@ -33,6 +33,11 @@ CRTP / deducing this lose it; a tuple of lambdas; `overloaded` visitors, merging
 generic operations over any `std::variant`; dependency injection with four composition roots;
 the same reports with C++26 reflection.
 
+## Project model
+
+The working description of the model, the open tasks and the contributor roles (in Ukrainian):
+[docs/MODEL.md](docs/MODEL.md).
+
 ## Building
 
 ```bash
