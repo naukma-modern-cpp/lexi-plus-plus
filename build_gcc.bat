@@ -9,14 +9,14 @@ g++ --version | findstr /b "g++"
 echo.
 echo ########## lexi ##########
 cd lexi
-for %%F in (1_virtual 2_static 3_variant 4_erasure_di) do call :run %%F -std=c++23
+for %%F in (1_virtual 2_static 3_variant 4_erasure_di) do call :run %%F "-std=c++23"
 call :run 5_reflection "-std=c++26 -freflection"
 cd ..
 
 echo.
 echo ########## collections ##########
 cd collections
-for %%F in (1_virtual_collection 2_tuple_lambdas 3_variant_lambdas 4_di_reports) do call :run %%F -std=c++23
+for %%F in (1_virtual_collection 2_tuple_lambdas 3_variant_lambdas 4_di_reports) do call :run %%F "-std=c++23"
 call :run 5_reflection_reports "-std=c++26 -freflection"
 cd ..
 
