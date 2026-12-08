@@ -44,7 +44,7 @@ Glyph build(const Node& n) {
     switch (n.kind) {
     case Node::Kind::Char: return Char{ n.ch };
     case Node::Kind::Embed:
-        if (n.name == "img") return Image{};
+        if (n.name == "Image") return Image{};
         throw std::runtime_error("unknown object: " + n.name);
     case Node::Kind::Row: {
         Row row;

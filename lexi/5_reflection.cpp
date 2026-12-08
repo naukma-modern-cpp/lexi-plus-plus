@@ -5,6 +5,10 @@
 // Але тип Glyph усе одно змінюється: перекомпіляція лишається.
 // Рефлексія знижує ціну редагування, а не перекомпіляції.
 //
+// Операція 2 (text) додана пізніше, ніж draw: операції тут — функції-члени
+// гліфів, тож для неї довелося дописати text() у КОЖЕН гліф (позначено «оп. 2»).
+// Рефлексія генерує перелік типів, але не операції: вісь 2 лишається дорогою.
+//
 // Збирання: GCC 16.1+   g++ -std=c++26 -freflection 5_reflection.cpp
 //           Clang (форк Bloomberg, clang-p2996):
 //           clang++ -std=c++26 -freflection -fexpansion-statements -stdlib=libc++ 5_reflection.cpp
@@ -18,17 +22,17 @@
 struct Char {
     char c;
     void draw() const { std::cout << c; }
-    std::string text() const { return std::string(1, c); }
+    std::string text() const { return std::string(1, c); }   // оп. 2
 };
 
 namespace embedded {                 // новий вбудований об'єкт: лише нове оголошення тут
     struct Image {
         void draw() const { std::cout << "[#]"; }
-        std::string text() const { return " "; }
+        std::string text() const { return " "; }   // оп. 2
     };
     struct Table {
         void draw() const { std::cout << "[T]"; }
-        std::string text() const { return " "; }
+        std::string text() const { return " "; }   // оп. 2
     };
 }
 
@@ -60,7 +64,7 @@ struct Row {
         for (const auto& g : children) std::visit([](const auto& x) { x.draw(); }, g);
         std::cout << ')';
     }
-    std::string text() const {
+    std::string text() const {                               // оп. 2
         std::string s;
         for (const auto& g : children) s += std::visit([](const auto& x) { return x.text(); }, g);
         return s + ' ';
@@ -100,7 +104,7 @@ int main() {
     std::cout << '\n';
 
     const Registry reg = make_registry();
-    Glyph doc = build(load_document("Helo (wrld [Image]) again [Table]"), reg);
+    Glyph doc = build(load_document(sample + " [Table]"), reg);
     std::visit([](const auto& x) { x.draw(); }, doc);
     std::cout << '\n';
     spell_report(std::visit([](const auto& x) { return x.text(); }, doc));

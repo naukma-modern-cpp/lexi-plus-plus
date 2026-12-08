@@ -12,7 +12,7 @@
 struct Node {
     enum class Kind { Char, Embed, Row } kind;
     char ch = 0;                 // для Char
-    std::string name{};          // для Embed: "img", "tbl", ...
+    std::string name{};          // для Embed: ім'я типу, "Image", "Table", ...
     std::vector<Node> kids{};    // для Row
 };
 
@@ -35,7 +35,7 @@ inline Node load_document(const std::string& text) {   // дані часу ви
     return parse_row(text, i);
 }
 
-inline const std::string sample = "Helo (wrld [img]) again";
+inline const std::string sample = "Helo (wrld [Image]) again";
 
 // Друга наскрізна операція спирається на цю перевірку: слова з тексту документа.
 inline void spell_report(const std::string& text) {

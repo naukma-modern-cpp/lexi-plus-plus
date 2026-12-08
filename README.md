@@ -45,6 +45,8 @@ cd lexi && bash build.sh                 # g++ by default
 cd collections && bash build.sh          # CXX=clang++ bash build.sh for Clang
 ```
 
+On Windows with g++ from MSYS2 in a plain `cmd`: `build_gcc.bat` in the repository root builds and runs
+both folders, reflection included.
 On Windows with MSVC: `collections\build.bat` from the Developer Command Prompt.
 `-DSHOW_ERRORS` (used by the scripts) shows the compile errors the article refers to.
 

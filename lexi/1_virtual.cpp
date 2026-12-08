@@ -53,7 +53,7 @@ std::unique_ptr<Glyph> build(const Node& n) {
     switch (n.kind) {
     case Node::Kind::Char: return std::make_unique<Char>(n.ch);
     case Node::Kind::Embed:
-        if (n.name == "img") return std::make_unique<Image>();
+        if (n.name == "Image") return std::make_unique<Image>();
         throw std::runtime_error("unknown object: " + n.name);
     case Node::Kind::Row: {
         auto row = std::make_unique<Row>();
