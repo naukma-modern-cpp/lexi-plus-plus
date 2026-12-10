@@ -8,8 +8,8 @@ two operations — **drawing** and **spell checking** — and implements them wi
 modern C++. The question in every case is the same: how does the mechanism hold a collection of
 pattern participants, and what does it cost to add a new kind of glyph or a new operation?
 
-Lexi++ is the running example of the article *Patterns of Participant Collections in Modern C++*
-(in preparation).
+Lexi++ is the running example of the article *Participant Collection Patterns in Modern C++:
+Expression Problem and Composition Root* ([doi:10.5281/zenodo.25008869](https://doi.org/10.5281/zenodo.25008869)).
 
 ## The five mechanisms
 
@@ -60,10 +60,12 @@ Tested: Clang 18.1 (C++23); GCC 16.1, MSYS2 UCRT64 (including reflection).
 ## Related publications
 
 - V. Boublik. *Design Patterns: From CRTP to Deducing This in Modern C++*. Preprint, Zenodo, 2026.
-  [doi:10.5281/zenodo.21408968](https://doi.org/10.5281/zenodo.21408968)
+  [doi:10.5281/zenodo.21191115](https://doi.org/10.5281/zenodo.21191115)
 - V. Boublik. *Design Patterns: On the Expressiveness Limits of CRTP-Based Tuple Infrastructures under
   Runtime Conditions*. Preprint, Zenodo, 2026.
   [doi:10.5281/zenodo.24118157](https://doi.org/10.5281/zenodo.24118157)
+- V. Boublik. *Participant Collection Patterns in Modern C++: Expression Problem and Composition Root*.
+  Preprint, Zenodo, 2026. [doi:10.5281/zenodo.25008869](https://doi.org/10.5281/zenodo.25008869)
 - Companion code for these: [vboublik/CRTP_deducing](https://github.com/vboublik/CRTP_deducing)
 
 ## Contributing
