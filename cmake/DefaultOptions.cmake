@@ -44,5 +44,4 @@ target_compile_options(default_options_no_wshadow INTERFACE
 
 target_compile_options(reflection_options INTERFACE
     "$<$<CXX_COMPILER_ID:GNU,Clang>:${LEXI_GNU_CLANG_REFLECTION_OPTIONS}>"
-    "$<$<CXX_COMPILER_ID:MSVC>:${LEXI_MSVC_DEFAULT_OPTIONS}>"
 )
