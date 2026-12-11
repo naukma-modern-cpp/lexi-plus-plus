@@ -1,3 +1,4 @@
+include_guard(GLOBAL)
 include(Namespace)
 
 set(LEXI_GNU_CLANG_COMMON_OPTIONS

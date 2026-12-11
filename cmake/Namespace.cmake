@@ -1,3 +1,5 @@
+include_guard(GLOBAL)
+
 set(LEXI_NAMESPACE lexi)
 
 function(lexi_namespace_target target)

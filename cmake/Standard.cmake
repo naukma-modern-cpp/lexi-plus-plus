@@ -1,3 +1,5 @@
+include_guard(GLOBAL)
+
 function(lexi_set_cpp_standard target standard)
     set_target_properties(${target} PROPERTIES
         CXX_STANDARD ${standard}
