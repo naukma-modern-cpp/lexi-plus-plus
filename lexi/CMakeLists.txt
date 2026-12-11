@@ -2,7 +2,7 @@ include(DefaultOptions)
 include(Standard)
 
 add_executable(lexi_virtual 1_virtual.cpp)
-lexi_set_cpp_standard(lexi_virtual 17)
+lexi_set_cpp_standard(lexi_virtual 20)
 target_link_libraries(lexi_virtual PRIVATE lexi::default_options)
 
 add_executable(lexi_static 2_static.cpp)
