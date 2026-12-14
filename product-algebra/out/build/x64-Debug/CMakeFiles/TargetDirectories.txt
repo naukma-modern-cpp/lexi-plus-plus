@@ -1,0 +1,5 @@
+D:/2026/ATD+ADJ/Line 1 Guttag/product-algebra/out/build/x64-Debug/CMakeFiles/sample.dir
+D:/2026/ATD+ADJ/Line 1 Guttag/product-algebra/out/build/x64-Debug/CMakeFiles/test_random_terms.dir
+D:/2026/ATD+ADJ/Line 1 Guttag/product-algebra/out/build/x64-Debug/CMakeFiles/test.dir
+D:/2026/ATD+ADJ/Line 1 Guttag/product-algebra/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+D:/2026/ATD+ADJ/Line 1 Guttag/product-algebra/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,28 @@
+крок 1: NEWSTACK
+    терм     NEWSTACK
+    Top      error
+    Size     0
+    Second   error
+    Self     []
+    Pop      error
+крок 2: PUSH
+    терм     PUSH(NEWSTACK, 1)
+    Top      1
+    Size     1
+    Second   error
+    Self     [1]
+    Pop      []
+крок 3: PUSH
+    терм     PUSH(PUSH(NEWSTACK, 1), 2)
+    Top      2
+    Size     2
+    Second   1
+    Self     [1 2]
+    Pop      [1]
+крок 4: CONCAT
+    терм     CONCAT(NEWSTACK, PUSH(PUSH(NEWSTACK, 1), 2))
+    Top      2
+    Size     2
+    Second   1
+    Self     [1 2]
+    Pop      [1]
