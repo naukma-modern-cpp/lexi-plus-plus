@@ -72,7 +72,9 @@ Tested: Clang 18.1 (C++23); GCC 16.1, MSYS2 UCRT64 (including reflection).
 
 Lexi++ is developed at the National University of Kyiv-Mohyla Academy and is open to new
 contributors: students, graduates and practitioners. Results on other compilers, criticism and
-counter-examples are welcome — please open an **Issue** or start a **Discussion**.
+counter-examples are welcome — please open an [Issue](https://github.com/naukma-modern-cpp/lexi-plus-plus/issues)  or start a [Discussion](https://github.com/naukma-modern-cpp/lexi-plus-plus/discussions).Да
+
+Source code: [github.com/naukma-modern-cpp/lexi-plus-plus](https://github.com/naukma-modern-cpp/lexi-plus-plus)
 
 ## License
 
