@@ -1,9 +1,16 @@
 @echo off
 rem ===== Lexi++: зібрати й запустити все з g++ (MSYS2) у звичайному cmd =====
-rem Запуск: подвійне клацання по файлу або  build_gcc.bat  з цієї теки.
+rem Запуск: подвійне клацання по файлу. Весь вивід потрапляє в result.txt
+rem у цій теці, і файл одразу відкривається в Блокноті.
 rem Потрібно: g++ з MSYS2 (UCRT64) у PATH. Рефлексія (файли 5_*) — GCC 16.1+.
 chcp 65001 >nul
 cd /d "%~dp0"
+if not "%~1"=="inner" (
+    echo Збирання... результат буде в result.txt
+    call "%~f0" inner > result.txt 2>&1
+    start "" notepad result.txt
+    goto :eof
+)
 g++ --version | findstr /b "g++"
 
 echo.
@@ -22,7 +29,6 @@ cd ..
 
 echo.
 echo Готово.
-pause
 goto :eof
 
 :run
