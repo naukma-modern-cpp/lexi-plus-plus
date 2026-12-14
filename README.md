@@ -74,6 +74,8 @@ Lexi++ is developed at the National University of Kyiv-Mohyla Academy and is ope
 contributors: students, graduates and practitioners. Results on other compilers, criticism and
 counter-examples are welcome — please open an [Issue](https://github.com/naukma-modern-cpp/lexi-plus-plus/issues)  or start a [Discussion](https://github.com/naukma-modern-cpp/lexi-plus-plus/discussions).
 
+New to the project? Start with the article [From Guttag’s Stack to System Composition: Two Paths of Data Abstraction in Modern C++](https://doi.org/10.5281/zenodo.25206483). Sections 7–8 explain the product of algebras and the composition root behind the open tasks.
+
 Source code: [github.com/naukma-modern-cpp/lexi-plus-plus](https://github.com/naukma-modern-cpp/lexi-plus-plus)
 
 ## License
