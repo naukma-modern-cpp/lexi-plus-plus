@@ -1,4 +1,5 @@
 include(DefaultOptions)
+include(Reflection)
 include(Standard)
 
 add_executable(lexi_virtual_collection 1_virtual_collection.cpp)
@@ -17,10 +18,12 @@ add_executable(lexi_di_reports 4_di_reports.cpp)
 lexi_set_cpp_standard(lexi_di_reports 20)
 target_link_libraries(lexi_di_reports PRIVATE lexi::default_options)
 
-add_executable(lexi_reflection_reports 5_reflection_reports.cpp)
-lexi_set_cpp_standard(lexi_reflection_reports 26)
-target_link_libraries(lexi_reflection_reports 
-    PRIVATE 
-        lexi::default_options_no_wshadow 
-        lexi::reflection_options
-)
+if(LEXI_HAS_FREFLECTION)
+    add_executable(lexi_reflection_reports 5_reflection_reports.cpp)
+    lexi_set_cpp_standard(lexi_reflection_reports 26)
+    target_link_libraries(lexi_reflection_reports 
+        PRIVATE 
+            lexi::default_options_no_wshadow 
+            lexi::reflection_options
+    )
+endif()

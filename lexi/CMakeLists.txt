@@ -17,10 +17,12 @@ add_executable(lexi_erasure_di 4_erasure_di.cpp)
 lexi_set_cpp_standard(lexi_erasure_di 20)
 target_link_libraries(lexi_erasure_di PRIVATE lexi::default_options)
 
-add_executable(lexi_reflection 5_reflection.cpp)
-lexi_set_cpp_standard(lexi_reflection 26)
-target_link_libraries(lexi_reflection 
-    PRIVATE 
-        lexi::default_options_no_wshadow 
-        lexi::reflection_options
-)
+if(LEXI_HAS_FREFLECTION)
+    add_executable(lexi_reflection 5_reflection.cpp)
+    lexi_set_cpp_standard(lexi_reflection 26)
+    target_link_libraries(lexi_reflection 
+        PRIVATE 
+            lexi::default_options_no_wshadow 
+            lexi::reflection_options
+    )
+endif()
