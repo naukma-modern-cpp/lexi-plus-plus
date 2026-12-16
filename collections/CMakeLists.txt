@@ -18,7 +18,7 @@ add_executable(lexi_di_reports 4_di_reports.cpp)
 lexi_set_cpp_standard(lexi_di_reports 20)
 target_link_libraries(lexi_di_reports PRIVATE lexi::default_options)
 
-if(LEXI_HAS_FREFLECTION)
+if(LEXI_HAS_REFLECTION)
     add_executable(lexi_reflection_reports 5_reflection_reports.cpp)
     lexi_set_cpp_standard(lexi_reflection_reports 26)
     target_link_libraries(lexi_reflection_reports 
