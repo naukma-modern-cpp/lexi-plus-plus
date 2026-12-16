@@ -2,10 +2,14 @@ include_guard(GLOBAL)
 include(CheckCXXCompilerFlag)
 include(Namespace)
 
+set(CMAKE_REQUIRED_FLAGS "-std=c++26")
+
 check_cxx_compiler_flag(
     "-freflection"
     LEXI_HAS_FREFLECTION
 )
+
+unset(CMAKE_REQUIRED_FLAGS)
 
 if(NOT LEXI_HAS_FREFLECTION)
     return()
