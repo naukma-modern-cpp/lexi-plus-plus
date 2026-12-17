@@ -1,0 +1,33 @@
+# Common build directories
+/build*/
+
+# CLion work directory
+/.idea/
+# CLion build directories
+/cmake-build-*/
+
+# QtCreator files.
+/CMakeLists.txt.user*
+
+# Visual Studio Code
+/.vscode/
+/.cache/
+
+# Visual Studio work directory
+/.vs/
+# Visual Studio build directory
+/out/
+
+# clang-tidy output
+/clang-tidy-fixes.patch
+
+# CMake generated files (for in-source builds)
+/CMakeUserPresets.json
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
