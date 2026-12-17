@@ -18,6 +18,7 @@ set(LEXI_MSVC_DEFAULT_OPTIONS
     /W4
     /WX
     /permissive-
+    /utf-8
 )
 
 add_library(default_options INTERFACE)
