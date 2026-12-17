@@ -22,9 +22,9 @@ struct Glyph {
 };
 
 struct Char : Glyph {
-    char c;
-    explicit Char(char c) : c(c) {}
-    void draw() const override { std::cout << c; }
+    char m_c;
+    explicit Char(char c) : m_c(c) {}
+    void draw() const override { std::cout << m_c; }
     void accept(Visitor& v) const override { v.visit(*this); }
 };
 struct Image : Glyph {
@@ -32,10 +32,10 @@ struct Image : Glyph {
     void accept(Visitor& v) const override { v.visit(*this); }
 };
 struct Row : Glyph {
-    std::vector<std::unique_ptr<Glyph>> children;   // віртуальна колекція (Компонувальник)
+    std::vector<std::unique_ptr<Glyph>> m_children;   // віртуальна колекція (Компонувальник)
     void draw() const override {
         std::cout << '(';
-        for (const auto& g : children) g->draw();
+        for (const auto& g : m_children) g->draw();
         std::cout << ')';
     }
     void accept(Visitor& v) const override { v.visit(*this); }
@@ -43,9 +43,9 @@ struct Row : Glyph {
 
 struct TextCollector : Visitor {                    // операція 2: текст для перевірки орфографії
     std::string text;
-    void visit(const Char& c) override  { text += c.c; }
+    void visit(const Char& c) override  { text += c.m_c; }
     void visit(const Image&) override   { text += ' '; }
-    void visit(const Row& r) override   { for (const auto& g : r.children) g->accept(*this); text += ' '; }
+    void visit(const Row& r) override   { for (const auto& g : r.m_children) g->accept(*this); text += ' '; }
 };
 
 // Корінь композиції: дані часу виконання -> дерево гліфів
@@ -57,7 +57,7 @@ std::unique_ptr<Glyph> build(const Node& n) {
         throw std::runtime_error("unknown object: " + n.name);
     case Node::Kind::Row: {
         auto row = std::make_unique<Row>();
-        for (const auto& k : n.kids) row->children.push_back(build(k));
+        for (const auto& k : n.kids) row->m_children.push_back(build(k));
         return row;
     }
     }
