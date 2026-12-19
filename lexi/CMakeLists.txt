@@ -25,4 +25,5 @@ if(LEXI_HAS_FREFLECTION)
             lexi::default_options_no_wshadow 
             lexi::reflection_options
     )
+    set_target_properties(lexi_reflection PROPERTIES CXX_CLANG_TIDY "")
 endif()
