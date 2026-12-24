@@ -10,7 +10,7 @@ configure preset:
 [arg("preset", long)]
 [arg("target", long)]
 build target preset:
-    cmake                                                              \
+    @cmake                                                              \
         --build                                                         \
         --parallel                                                      \
         --preset {{preset}}                                             \
