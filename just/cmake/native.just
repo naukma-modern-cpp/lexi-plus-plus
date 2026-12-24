@@ -4,7 +4,7 @@ import "argument_format.just"
 [working-directory: LEXI_ROOT_DIR]
 [arg("preset", long)]
 configure preset:
-    @cmake --preset {{preset}}
+    @cmake --preset {{ quote(preset) }}
 
 [working-directory: LEXI_ROOT_DIR]
 [arg("preset", long)]
@@ -13,5 +13,5 @@ build target preset:
     @cmake                                                              \
         --build                                                         \
         --parallel                                                      \
-        --preset {{preset}}                                             \
-        {{lexi_format_optional_cmake_arg("--target", target)}}
+        --preset {{ quote(preset) }}                                    \
+        {{ lexi_format_optional_cmake_arg("--target", target) }}
