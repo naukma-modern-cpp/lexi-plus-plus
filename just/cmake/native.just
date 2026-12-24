@@ -1,9 +1,17 @@
-import "../paths.just"
+import "../constants.just"
+import "argument_format.just"
 
 [working-directory: LEXI_ROOT_DIR]
+[arg("preset", long)]
 configure preset:
     @cmake --preset {{preset}}
 
 [working-directory: LEXI_ROOT_DIR]
-build preset:
-    @cmake --build --preset {{preset}} --parallel
+[arg("preset", long)]
+[arg("target", long)]
+build target preset:
+    cmake                                                              \
+        --build                                                         \
+        --parallel                                                      \
+        --preset {{preset}}                                             \
+        {{lexi_format_optional_cmake_arg("--target", target)}}
