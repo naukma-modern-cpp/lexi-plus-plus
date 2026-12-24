@@ -1,4 +1,4 @@
-import "paths.just"
+import "constants.just"
 
 [working-directory: LEXI_ROOT_DIR]
 clean:
