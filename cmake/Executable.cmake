@@ -12,7 +12,7 @@ function(lexi_add_run_target_for target)
     endif()
 
     add_custom_target("__run_${target}"
-        COMMAND "$<TARGET_FILE:${target}>"
+        COMMAND "${target}"
         DEPENDS "${target}"
         USES_TERMINAL
         VERBATIM
