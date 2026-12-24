@@ -14,6 +14,6 @@ lexi_format_optional_cmake_arg(arg, value) := lexi_validate_arg_name(arg) + (
     if value == LEXI_NONE {
         ""
     } else {
-        arg + " " + value
+        arg + " " + quote(value)
     }
 )
