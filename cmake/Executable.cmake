@@ -11,10 +11,14 @@ function(lexi_add_run_target_for target)
         message(FATAL_ERROR "Target '${target}' is not an executable.")
     endif()
 
-    add_custom_target("__run_${target}"
+    set(run_target "__run_${target}")
+
+    add_custom_target("${run_target}"
         COMMAND "${target}"
-        DEPENDS "${target}"
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
         USES_TERMINAL
         VERBATIM
     )
+
+    add_dependencies("${run_target}" "${target}")
 endfunction()
