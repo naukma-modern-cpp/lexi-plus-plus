@@ -4,7 +4,7 @@ set unstable
 
 lexi_validate_arg_name(arg) := (
     if trim_start_match(arg, "--") == arg {
-        error("Argument must start with '--': {{arg}}")
+        error("Argument must start with '--': " + arg)
     } else {
         LEXI_VOID_STRING_RETURN
     }
