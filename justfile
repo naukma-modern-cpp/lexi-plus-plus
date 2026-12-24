@@ -37,5 +37,11 @@ run target preset="release": (build ("__run_" + target) preset)
 run target preset="release":
     @just build {{ quote("__run_" + target) }} --preset {{ quote(preset) }}
 
+[arg("target", help="Executable target to run")]
+[arg("preset", long, pattern=LEXI_NON_EMPTY_PATTERN, help="CMake preset to use (e.g. debug)")]
+[doc("Build and run an executable target.")]
+run target preset="release":
+    @just build "__run_{{target}}" --preset "{{preset}}"
+
 [doc("Remove generated build artifacts.")]
 clean: utilities_clean
