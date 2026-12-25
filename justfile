@@ -1,6 +1,12 @@
 import "just/constants.just"
+import "just/cli_executor.just"
 
 mod lexi "just"
+
+docker := "false"
+docker_image := "lexi-build"
+
+cli_executor := lexi_choose_cli_executor()
 
 default: build
 
@@ -8,8 +14,8 @@ default: build
 [arg("preset", long, pattern=LEXI_NON_EMPTY_PATTERN, help="CMake preset to use (e.g. debug)")]
 [doc("Configure and build the project using a CMake preset.")]
 build target=LEXI_NONE preset="release":
-    @just lexi::cmake::native::configure --preset {{ quote(preset) }}
-    @just lexi::cmake::native::build --preset {{ quote(preset) }} --target {{ quote(target) }}
+    @{{cli_executor}} just lexi::cmake::native::configure --preset {{ quote(preset) }}
+    @{{cli_executor}} just lexi::cmake::native::build --preset {{ quote(preset) }} --target {{ quote(target) }}
 
 [arg("target", help="Executable target to run")]
 [arg("preset", long, pattern=LEXI_NON_EMPTY_PATTERN, help="CMake preset to use (e.g. debug)")]
@@ -19,4 +25,4 @@ run target preset="release":
 
 [doc("Remove generated build artifacts.")]
 clean:
-    @just lexi::utilities::clean
+    @{{cli_executor}} just lexi::utilities::clean
