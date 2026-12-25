@@ -1,7 +1,13 @@
 import "just/settings.just"
 import "just/constants.just"
+import "just/cli_executor.just"
 import "just/cmake.just"
 import "just/utilities.just"
+
+docker := "false"
+docker_image := "lexi-build"
+
+cli_executor := lexi_choose_cli_executor()
 
 default: build
 
