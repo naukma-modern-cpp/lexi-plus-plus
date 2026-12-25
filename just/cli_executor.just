@@ -3,10 +3,10 @@ set unstable
 LEXI_DEFAULT_EXECUTOR := ""
 
 LEXI_DOCKER_EXECUTOR := (
-    "docker run "
+    "MSYS_NO_PATHCONV=1 docker run "
     + "--rm "
     + "--interactive "
-    + "--volume " + quote(LEXI_ROOT_DIR + ":/workspace")
+    + "--volume " + quote("a:/workspace")
     + " --workdir /workspace "
     + quote(docker_image)
 )
