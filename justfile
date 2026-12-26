@@ -2,17 +2,16 @@ set unstable
 
 import "just/constants.just"
 import "just/cli_executor.just"
-import "just/env.just"
 
 mod lexi "just"
 
 set export
 set dotenv-load
 
-docker          := lexi_read_from_parent_ctx_or_env("docker", "ENABLE_DOCKER")
-docker_image    := lexi_read_from_parent_ctx_or_env("docker_image", "DOCKER_IMAGE")
+docker       := env("docker", env("ENABLE_DOCKER", "false"))
+docker_image := env("docker_image", env("DOCKER_IMAGE", LEXI_DEFAULT_DOCKER_IMAGE))
 
-cli_executor    := lexi_choose_cli_executor()
+cli_executor := lexi_choose_cli_executor()
 
 default: build
 
