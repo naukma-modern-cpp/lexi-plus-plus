@@ -1,6 +1,9 @@
 # Common build directories
 /build*/
 
+# Local environment configuration
+/.env
+
 # CLion work directory
 /.idea/
 # CLion build directories
