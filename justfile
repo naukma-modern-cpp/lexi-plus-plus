@@ -1,3 +1,5 @@
+set unstable
+
 import "just/constants.just"
 import "just/cli_executor.just"
 import "just/env.just"
