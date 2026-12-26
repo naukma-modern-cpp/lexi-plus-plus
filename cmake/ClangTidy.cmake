@@ -1,0 +1,15 @@
+include_guard(GLOBAL)
+
+option(LEXI_ENABLE_CLANG_TIDY "Run clang-tidy during compilation" OFF)
+
+if(LEXI_ENABLE_CLANG_TIDY)
+    find_program(LEXI_CLANG_TIDY_EXE NAMES clang-tidy)
+    if(LEXI_CLANG_TIDY_EXE)
+        set(CMAKE_CXX_CLANG_TIDY "${LEXI_CLANG_TIDY_EXE}")
+        if(MSVC)
+            list(APPEND CMAKE_CXX_CLANG_TIDY "--extra-arg=/EHsc")
+        endif()
+    else()
+        message(FATAL_ERROR "LEXI_ENABLE_CLANG_TIDY is ON, but clang-tidy was not found")
+    endif()
+endif()
