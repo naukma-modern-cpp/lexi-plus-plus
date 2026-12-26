@@ -1,0 +1,4 @@
+LEXI_ROOT_DIR := justfile_directory()
+LEXI_NON_EMPTY_PATTERN := ".+"
+LEXI_VOID_STRING_RETURN := ""
+LEXI_NONE := ""
