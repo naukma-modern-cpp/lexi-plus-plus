@@ -11,7 +11,7 @@ LEXI_DOCKER_EXECUTOR := (
 )
 
 lexi_choose_cli_executor() := (
-    if docker == "true" {
+    if docker == LEXI_TRUE {
         LEXI_DOCKER_EXECUTOR
     } else {
         LEXI_DEFAULT_EXECUTOR
