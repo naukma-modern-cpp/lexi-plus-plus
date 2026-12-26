@@ -4,7 +4,7 @@ LEXI_DOCKER_EXECUTOR := (
     "MSYS_NO_PATHCONV=1 docker run "
     + "--rm "
     + "--interactive "
-    + "--volume " + quote("a:/workspace")
+    + "--volume " + quote(LEXI_ROOT_DIR + ":/workspace")
     + " --workdir /workspace "
     + quote(docker_image)
 )
