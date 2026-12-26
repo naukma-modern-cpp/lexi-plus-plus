@@ -1,12 +1,16 @@
 import "just/constants.just"
 import "just/cli_executor.just"
+import "just/env.just"
 
 mod lexi "just"
 
-docker := "false"
-docker_image := "lexi-build"
+set export
+set dotenv-load
 
-cli_executor := lexi_choose_cli_executor()
+docker          := lexi_read_from_parent_ctx_or_env("docker", "ENABLE_DOCKER")
+docker_image    := lexi_read_from_parent_ctx_or_env("docker_image", "DOCKER_IMAGE")
+
+cli_executor    := lexi_choose_cli_executor()
 
 default: build
 
