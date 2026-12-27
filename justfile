@@ -5,11 +5,13 @@ import "just/bool.just"
 import "just/cmake.just"
 import "just/utilities.just"
 
-set export
 set dotenv-load
 
-docker       := env("docker", env("ENABLE_DOCKER", LEXI_FALSE))
-docker_image := env("docker_image", env("DOCKER_IMAGE", LEXI_DEFAULT_DOCKER_IMAGE))
+docker       := env("LEXI_ENABLE_DOCKER", LEXI_FALSE)
+docker_image := env("LEXI_DOCKER_IMAGE", LEXI_DEFAULT_DOCKER_IMAGE)
+
+export LEXI_ENABLE_DOCKER := docker
+export LEXI_DOCKER_IMAGE := docker_image
 
 cli_executor := lexi_choose_cli_executor()
 
