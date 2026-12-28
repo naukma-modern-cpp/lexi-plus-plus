@@ -1,14 +1,13 @@
 import "../constants.just"
 import "argument_format.just"
 
+[private]
 [working-directory: LEXI_ROOT_DIR]
-[arg("preset", long)]
 configure preset:
     @cmake --preset {{ quote(preset) }}
 
+[private]
 [working-directory: LEXI_ROOT_DIR]
-[arg("preset", long)]
-[arg("target", long)]
 build target preset:
     @cmake                                                              \
         --build                                                         \
