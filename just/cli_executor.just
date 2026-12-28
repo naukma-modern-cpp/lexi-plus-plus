@@ -1,9 +1,13 @@
 LEXI_DEFAULT_EXECUTOR := ""
 
+LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL := (
+    "docker info --format '{{.SecurityOptions}}' 2>/dev/null || echo unavailable"
+)
+
 lexi_docker_user_arg() := (
     if (
         os() == "linux" && 
-        shell("docker info --format '{{.SecurityOptions}}'") !~ "rootless"
+        shell(LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL) !~ "rootless"
     ) {
         "--user " + shell("id -u") + ":" + shell("id -g") + " "
     } else {
