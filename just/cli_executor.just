@@ -7,7 +7,7 @@ LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL := (
 lexi_docker_user_arg() := (
     if (
         os() == "linux" && 
-        shell(LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL) !~ "rootless"
+        shell(LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL) !~ "rootless|unavailable"
     ) {
         "--user " + shell("id -u") + ":" + shell("id -g") + " "
     } else {
