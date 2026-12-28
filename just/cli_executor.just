@@ -1,20 +1,21 @@
-LEXI_DOCKER_USER := if docker != LEXI_TRUE {
-    ""
-} else if os() != "linux" {
-    ""
-} else if shell("docker info --format '{{.SecurityOptions}}'") =~ "rootless" {
-    ""
-} else {
-    "--user " + shell("id -u") + ":" + shell("id -g") + " "
-}
-
 LEXI_DEFAULT_EXECUTOR := ""
 
-LEXI_DOCKER_EXECUTOR := (
+lexi_docker_user_arg() := (
+    if (
+        os() == "linux" && 
+        shell("docker info --format '{{.SecurityOptions}}'") !~ "rootless"
+    ) {
+        "--user " + shell("id -u") + ":" + shell("id -g") + " "
+    } else {
+        ""
+    }
+)
+
+lexi_docker_executor() := (
     "MSYS_NO_PATHCONV=1 docker run "
     + "--rm "
     + "--interactive "
-    + LEXI_DOCKER_USER
+    + lexi_docker_user_arg()
     + "--env LEXI_BUILD_PREFIX=docker_ "
     + "--volume " + quote(LEXI_ROOT_DIR + ":/workspace") + " "
     + "--workdir /workspace "
@@ -23,7 +24,7 @@ LEXI_DOCKER_EXECUTOR := (
 
 lexi_choose_cli_executor() := (
     if docker == LEXI_TRUE {
-        LEXI_DOCKER_EXECUTOR
+        lexi_docker_executor()
     } else {
         LEXI_DEFAULT_EXECUTOR
     }
