@@ -1,4 +1,4 @@
-import "../constants.just"
+import "constants.just"
 
 set unstable
 
