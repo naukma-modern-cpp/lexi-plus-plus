@@ -22,9 +22,9 @@ default: build
 [arg("target", help="CMake target to build")]
 [arg("preset", long, pattern=LEXI_NON_EMPTY_PATTERN, help="CMake preset to use (e.g. debug)")]
 [doc("Configure and build the project using a CMake preset.")]
-build target=LEXI_NONE preset="release":    \
-    (cmake_configure preset)                \
-    (cmake_build target preset)
+build target=LEXI_NONE preset="release":                \
+    (cmake_configure cli_executor preset)               \
+    (cmake_build cli_executor target preset)
 
 [arg("target", help="Executable target to run")]
 [arg("preset", long, pattern=LEXI_NON_EMPTY_PATTERN, help="CMake preset to use (e.g. debug)")]
