@@ -11,6 +11,6 @@ configure preset:
 build target preset:
     @cmake                                                              \
         --build                                                         \
-        --parallel                                                      \
+        --parallel {{ num_cpus() }}                                     \
         --preset {{ quote(preset) }}                                    \
         {{ lexi_format_optional_cmake_arg("--target", target) }}
