@@ -1,4 +1,5 @@
 import "options.just"
+import "constants.just"
 
 LEXI_DEFAULT_EXECUTOR := ""
 
