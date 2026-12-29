@@ -1,3 +1,5 @@
+set minimum-version := '1.55.0'
+
 import "just/constants.just"
 
 mod lexi "just"
