@@ -1,3 +1,5 @@
+import "options.just"
+
 LEXI_DEFAULT_EXECUTOR := ""
 
 LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL := (
