@@ -3,12 +3,12 @@ import "argument_format.just"
 
 [private]
 [working-directory: LEXI_ROOT_DIR]
-configure preset:
+cmake_configure preset:
     @cmake --preset {{ quote(preset) }}
 
 [private]
 [working-directory: LEXI_ROOT_DIR]
-build target preset:
+cmake_build target preset:
     @cmake                                                              \
         --build                                                         \
         --parallel {{ num_cpus() }}                                     \

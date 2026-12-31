@@ -2,5 +2,5 @@ import "constants.just"
 
 [private]
 [working-directory: LEXI_ROOT_DIR]
-clean:
+utilities_clean:
     @cmake -E rm -rf build
