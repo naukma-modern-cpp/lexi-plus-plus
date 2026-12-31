@@ -22,6 +22,7 @@ lexi_docker_user_arg() := (
 lexi_docker_executor() := (
     "docker run "
     + "--rm "
+    + "--init "
     + "--interactive "
     + lexi_docker_user_arg()
     + "--env LEXI_BUILD_PREFIX=docker_ "
