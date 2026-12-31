@@ -1,5 +1,3 @@
-set unstable 
-
 import "constants.just"
 import "argument_format.just"
 
