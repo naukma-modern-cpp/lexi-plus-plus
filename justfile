@@ -4,9 +4,6 @@ import "just/cli_executor.just"
 import "just/cmake.just"
 import "just/utilities.just"
 
-set dotenv-path := ".env"  # Load .env from the project directory.
-set dotenv-filename := ""  # Disable searching parent directories.
-
 cli_executor := lexi_choose_cli_executor()
 
 default: build
