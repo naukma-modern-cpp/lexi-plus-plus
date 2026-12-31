@@ -20,7 +20,7 @@ lexi_docker_user_arg() := (
 )
 
 lexi_docker_executor() := (
-    "MSYS_NO_PATHCONV=1 docker run "
+    "docker run "
     + "--rm "
     + "--interactive "
     + lexi_docker_user_arg()
