@@ -26,7 +26,7 @@ lexi_docker_executor() := (
     + "--interactive "
     + lexi_docker_user_arg()
     + "--env LEXI_BUILD_PREFIX=docker_ "
-    + "--volume " + quote(LEXI_ROOT_DIR + ":/workspace") + " "
+    + "--volume .:/workspace "
     + "--workdir /workspace "
     + quote(docker_image)
 )
