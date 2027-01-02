@@ -10,7 +10,12 @@ lexi_choose_cli_executor() := (
     } else {
         lexi_docker_executor(
             docker,
-            lexi_choose_docker_image(docker, docker_gcc_image, docker_clang_image)
+            lexi_choose_docker_image(
+                docker,
+                docker_gcc_image,
+                docker_clang_image,
+                docker_clang_bloomberg_image
+            )
         )
     }
 )
