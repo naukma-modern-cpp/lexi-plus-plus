@@ -1,40 +1,21 @@
 import "options.just"
+import "docker.just"
 import "constants.just"
-import "bool.just"
 
 LEXI_DEFAULT_EXECUTOR := ""
 
-LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL := (
-    "docker info --format '{{.SecurityOptions}}' 2>/dev/null || echo unavailable"
-)
-
-lexi_docker_user_arg() := (
-    if (
-        os() == "linux" && 
-        shell(LEXI_DOCKER_IS_ROOTLESS_CHECK_SHELL) !~ "rootless|unavailable"
-    ) {
-        "--user " + shell("id -u") + ":" + shell("id -g") + " "
-    } else {
-        ""
-    }
-)
-
-lexi_docker_executor() := (
-    "docker run "
-    + "--rm "
-    + "--init "
-    + "--interactive "
-    + lexi_docker_user_arg()
-    + "--env LEXI_BUILD_PREFIX=docker_ "
-    + "--volume .:/workspace "
-    + "--workdir /workspace "
-    + quote(docker_image)
-)
-
 lexi_choose_cli_executor() := (
-    if docker == LEXI_TRUE {
-        lexi_docker_executor()
-    } else {
+    if docker == LEXI_DOCKER_DISABLED {
         LEXI_DEFAULT_EXECUTOR
+    } else {
+        lexi_docker_executor(
+            docker,
+            lexi_choose_docker_image(
+                docker,
+                docker_gcc_image,
+                docker_clang_image,
+                docker_clang_bloomberg_image
+            )
+        )
     }
 )
